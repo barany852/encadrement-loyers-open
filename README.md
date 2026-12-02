@@ -25,9 +25,9 @@ publient ces données en open data.
 |---|---|---|---|---|
 | **Paris** | 2025, **2026** | 80 | 2 560 par millésime | 2025 : [opendata.paris.fr](https://opendata.paris.fr/explore/dataset/logement-encadrement-des-loyers/) ; 2026 : arrêté préfectoral IDF-2026-06-12-00003 du 12/06/2026 (effet 01/07/2026), relu dans le PDF, le portail n'ayant pas encore publié |
 | **Métropole de Lyon** (Lyon + Villeurbanne) | 2025-2026, **2026-2027** | 233 | 9 320 par millésime | [data.grandlyon.com](https://data.grandlyon.com/portail/fr/recherche?q=encadrement%20des%20loyers) (2026-2027 : effet 01/11/2026) |
-| **Montpellier** | 2026 | 93 | 3 720 | Arrêté préfectoral DDTM34-2026-06-17135 (11/06/2026) ; géométrie IRIS [IGN](https://geoservices.ign.fr/) |
-| **Est Ensemble** (93 : Montreuil, Bagnolet, Bondy, Bobigny, Pantin, Noisy-le-Sec, Romainville, Les Lilas, Le Pré-Saint-Gervais) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté du 28/04/2026, période 01/06/2026→24/11/2026) |
-| **Plaine Commune** (93 : Saint-Denis, Aubervilliers, Épinay-sur-Seine, La Courneuve, L'Île-Saint-Denis, Pierrefitte-sur-Seine, Saint-Ouen-sur-Seine, Stains, Villetaneuse) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté du 28/04/2026, période 01/06/2026→24/11/2026) |
+| **Montpellier** | 2026 | 93 | 3 720 | Arrêté préfectoral DDTM34-2026-06-17135 du 09/06/2026, prorogé le 23/11/2026 (valable jusqu'au 30/06/2027) ; géométrie IRIS [IGN](https://geoservices.ign.fr/) |
+| **Est Ensemble** (93 : Montreuil, Bagnolet, Bondy, Bobigny, Pantin, Noisy-le-Sec, Romainville, Les Lilas, Le Pré-Saint-Gervais) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00032 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
+| **Plaine Commune** (93 : Saint-Denis, Aubervilliers, Épinay-sur-Seine, La Courneuve, L'Île-Saint-Denis, Pierrefitte-sur-Seine, Saint-Ouen-sur-Seine, Stains, Villetaneuse) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00033 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
 | **Lille** (+ Hellemmes, Lomme) | 2026 | 110 | 3 520 | Arrêté préfectoral, via l'application cartographique du [simulateur public](https://encadrement-loyers.lille.fr/) ⚠️ |
 | **Bordeaux** | 2026 | 4 | 256 | Arrêté préfectoral, via l'application du [simulateur public](https://simulateur-loyer.bordeaux-metropole.fr/) ⚠️ |
 | **Pays Basque** (24 communes : Bayonne, Biarritz, Anglet, Saint-Jean-de-Luz, Hendaye…) | 2026 | 79 | 5 056 | Arrêté préfectoral, via l'application du [simulateur public](https://geobasque.communaute-paysbasque.fr/) ⚠️ |
@@ -53,11 +53,10 @@ divergent sont exclus, et **Fontaine** n'a aucun IRIS retenu : mieux vaut ne rie
 qu'inventer un plafond légal.
 
 ⚠️ **Durée du dispositif.** L'expérimentation nationale (loi ELAN, art. 140) devait
-s'éteindre en novembre 2026. Le Parlement a définitivement adopté le **19 novembre 2026**
-sa prolongation de deux ans, **jusqu'en novembre 2028**, pour les communes déjà encadrées
-et sans extension à de nouveaux territoires. Au 20 novembre 2026, le texte restait à
-promulguer : vérifiez sa publication au *Journal officiel* avant de vous appuyer sur ces
-données pour une décision.
+s'éteindre en novembre 2026. La **loi n° 2026-1072 du 21 novembre 2026** la prolonge de deux
+ans, **jusqu'en novembre 2028**, pour les communes déjà encadrées et sans extension à de
+nouveaux territoires. Les préfets ont prorogé leurs arrêtés le 23/11/2026, chacun selon son
+propre calendrier annuel : il n'y a pas de date commune (voir « Provenance & mises à jour »).
 
 ## Interroger une adresse (API)
 
@@ -117,9 +116,25 @@ repris à la main, y compris pour Paris et Lyon : le 2026-11-20, le portail de P
 avait cinq mois de retard sur l'arrêté. Le millésime `year` indique la fraîcheur, et
 les anciens millésimes restent dans le fichier.
 
-⚠️ La plupart des arrêtés en vigueur finissent le 23 ou le 24/11/2026, avec
-l'expérimentation. La loi qui prolonge le dispositif jusqu'en novembre 2028 (adoptée
-le 19/11/2026) appelle de nouveaux arrêtés, que nous reprendrons à leur parution.
+**État des arrêtés au 2026-12-02** (vérifié dans les recueils des actes administratifs) :
+
+| Territoire | Fin de validité de l'arrêté repris |
+|---|---|
+| Paris | 30/06/2027 (prorogé le 23/11/2026) |
+| Lyon + Villeurbanne | 31/10/2027 (arrêté du 23/10/2026, prorogé le 23/11/2026) |
+| Lille | 31/03/2027 (prorogé le 23/11/2026) |
+| Montpellier | 30/06/2027 (prorogé le 23/11/2026) |
+| Est Ensemble, Plaine Commune | 31/05/2027 (prorogés le 23/11/2026) |
+| Grenoble-Alpes Métropole | 31/12/2026 |
+| Bordeaux | ⚠️ **expiré le 24/11/2026**, aucune prorogation trouvée : le barème est celui du dernier arrêté publié |
+| Pays Basque | nouvel arrêté 2026-2027 attendu |
+
+Seul l'arrêté en vigueur fait foi. L'API (`/api/public/encadrement/couverture`) donne ces
+dates et un statut par territoire, mis à jour à chaque nouvel arrêté.
+
+⚠️ La colonne `source` des fichiers de Montpellier date encore l'arrêté du 11/06/2026 ; la
+date exacte est le **09/06/2026**. Elle sera corrigée au prochain rafraîchissement des
+données.
 
 Maintenu par [Logio](https://logio.immo) — intelligence immobilière. Signalements et
 contributions bienvenus via les *issues*.
