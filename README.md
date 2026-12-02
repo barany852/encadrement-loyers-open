@@ -132,9 +132,5 @@ les anciens millésimes restent dans le fichier.
 Seul l'arrêté en vigueur fait foi. L'API (`/api/public/encadrement/couverture`) donne ces
 dates et un statut par territoire, mis à jour à chaque nouvel arrêté.
 
-⚠️ La colonne `source` des fichiers de Montpellier date encore l'arrêté du 11/06/2026 ; la
-date exacte est le **09/06/2026**. Elle sera corrigée au prochain rafraîchissement des
-données.
-
 Maintenu par [Logio](https://logio.immo) — intelligence immobilière. Signalements et
 contributions bienvenus via les *issues*.
