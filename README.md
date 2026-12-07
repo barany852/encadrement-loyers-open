@@ -28,10 +28,10 @@ publient ces données en open data.
 | **Montpellier** | 2026 | 93 | 3 720 | Arrêté préfectoral DDTM34-2026-06-17135 du 09/06/2026, prorogé le 23/11/2026 (valable jusqu'au 30/06/2027) ; géométrie IRIS [IGN](https://geoservices.ign.fr/) |
 | **Est Ensemble** (93 : Montreuil, Bagnolet, Bondy, Bobigny, Pantin, Noisy-le-Sec, Romainville, Les Lilas, Le Pré-Saint-Gervais) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00032 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
 | **Plaine Commune** (93 : Saint-Denis, Aubervilliers, Épinay-sur-Seine, La Courneuve, L'Île-Saint-Denis, Pierrefitte-sur-Seine, Saint-Ouen-sur-Seine, Stains, Villetaneuse) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00033 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
-| **Lille** (+ Hellemmes, Lomme) | 2026 | 110 | 3 520 | Arrêté préfectoral, via l'application cartographique du [simulateur public](https://encadrement-loyers.lille.fr/) ⚠️ |
+| **Lille** (avec ses communes associées Hellemmes et Lomme : un seul code INSEE, 59350) | 2026 | 110 | 3 520 | Arrêté préfectoral, via l'application cartographique du [simulateur public](https://encadrement-loyers.lille.fr/) ⚠️ |
 | **Bordeaux** | 2026 | 4 | 256 | Arrêté préfectoral, via l'application du [simulateur public](https://simulateur-loyer.bordeaux-metropole.fr/) ⚠️ |
 | **Pays Basque** (24 communes : Bayonne, Biarritz, Anglet, Saint-Jean-de-Luz, Hendaye…) | 2026 | 79 | 5 056 | Arrêté préfectoral, via l'application du [simulateur public](https://geobasque.communaute-paysbasque.fr/) ⚠️ |
-| **Grenoble-Alpes Métropole** — *20 communes sur 21* | 2026 | 55 | 2 144 | Arrêté préfectoral du 06/01/2026 ; contours communaux et IRIS [IGN](https://geo.api.gouv.fr/) ⚠️ zonage inféré pour 7 communes |
+| **Grenoble-Alpes Métropole** — *20 communes sur 21* | 2026 | 67 | 2 144 | Arrêté préfectoral du 06/01/2026 ; contours communaux et IRIS [IGN](https://geo.api.gouv.fr/) ⚠️ zonage inféré pour 7 communes |
 | **Total** (tous millésimes) | | **686** | **39 736** | |
 
 ⚠️ **Les lignes marquées d'un ⚠️ ne proviennent PAS d'un jeu de données publié.** Ces
@@ -87,19 +87,28 @@ Présentation, démo sur une adresse, couverture et fraîcheur des barèmes :
 |---|---|
 | `commune` | Nom de la commune / arrondissement |
 | `insee_code` | Code INSEE de la commune/arrondissement |
-| `secteur_id` | Identifiant du secteur/quartier/IRIS (selon la source), clé de jointure avec `zones.geojson` (`properties.secteur_id`) |
+| `secteur_id` | Identifiant du secteur/quartier/IRIS (selon la source). ⚠️ **Unique seulement au sein d'une commune** : le même identifiant sert dans plusieurs communes (87 cas, par ex. `A` dans 13 communes de Grenoble). Joindre avec `zones.geojson` sur le **couple (`insee_code`, `secteur_id`)**, jamais sur `secteur_id` seul |
 | `label` | Libellé lisible du secteur |
 | `rooms` | Nombre de pièces (`1`, `2`, `3`, `4` = « 4 et plus ») |
 | `epoch` | Époque de construction : `<1946`, `1946-1970`, `1971-1990`, `>1990`, `1991-2005`, `>2005` (selon la ville) |
 | `furnished` | Meublé (`true`) ou nu (`false`) |
 | `dwelling_type` | Type de bien : `appartement`, `maison`, ou vide (grille unique valant pour les deux, ex. Paris/Lyon/Montpellier) |
-| `source` | Provenance des VALEURS du barème (arrêté, portail open data, API applicative…) |
+| `source` | Provenance des VALEURS du barème (arrêté, portail open data, API applicative…) et licence, tracée par ligne |
 | `zonage_source` | Provenance de la GÉOMÉTRIE, distincte de la précédente. ⚠️ Contient `ZONAGE INFÉRÉ` pour les 54 IRIS des communes partiellement encadrées de Grenoble : leur zone n'est publiée nulle part et a été établie en croisant deux sources indépendantes (le simulateur officiel de la Métropole et la carte géoréférencée de l'arrêté), en ne retenant que les IRIS où elles concordent. Ne pas la confondre avec une couche officielle |
 | `ref_minore` | Loyer de référence minoré (€/m²/mois, hors charges) |
 | `ref_median` | Loyer de référence (médian) |
 | `ref_majore` | **Loyer de référence majoré = le plafond légal** (€/m²/mois, hors charges) |
-| `year` | Millésime du barème |
-| `source` | Source officielle + licence, tracée par ligne |
+| `year` | Millésime du barème : l'année où il **commence** à s'appliquer (Lyon « 2026-2027 » → `2026`, « 2025-2026 » → `2025`). Paris et Lyon ont deux millésimes dans le fichier : pour le barème en vigueur, garder le plus grand `year` |
+
+### Schéma `zones.geojson` (`properties`)
+
+| Propriété | Description |
+|---|---|
+| `commune`, `insee_code`, `secteur_id`, `label` | Comme dans `baremes` ; clé de jointure = (`insee_code`, `secteur_id`) |
+| `effective_from` | Date d'effet du barème le plus récent de la zone (horodatage ISO, minuit UTC) |
+| `effective_to` | **Dernier jour d'application** (inclus, `AAAA-MM-JJ`) de l'arrêté de ce barème, quand il a été vérifié dans un recueil des actes administratifs ; `null` si la fin n'a pas été vérifiée (Pays Basque à ce jour). Une date passée signifie que l'arrêté a **expiré** (Bordeaux : `2026-11-24`) : le barème reste le dernier publié, mais n'a plus de base juridique |
+| `arrete_ref` | Référence de l'arrêté |
+| `source` | Provenance de la géométrie |
 
 ## Licence
 
@@ -129,7 +138,7 @@ les anciens millésimes restent dans le fichier.
 | Bordeaux | ⚠️ **expiré le 24/11/2026**, aucune prorogation trouvée : le barème est celui du dernier arrêté publié |
 | Pays Basque | nouvel arrêté 2026-2027 attendu |
 
-Seul l'arrêté en vigueur fait foi. L'API (`/api/public/encadrement/couverture`) donne ces
+Ces fins de validité sont aussi dans `zones.geojson` (`effective_to`), lisibles par machine. Seul l'arrêté en vigueur fait foi. L'API (`/api/public/encadrement/couverture`) donne ces
 dates et un statut par territoire, mis à jour à chaque nouvel arrêté.
 
 Maintenu par [Logio](https://logio.immo) — intelligence immobilière. Signalements et
