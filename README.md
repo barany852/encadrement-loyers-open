@@ -29,8 +29,8 @@ publient ces données en open data.
 | **Est Ensemble** (93 : Montreuil, Bagnolet, Bondy, Bobigny, Pantin, Noisy-le-Sec, Romainville, Les Lilas, Le Pré-Saint-Gervais) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00032 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
 | **Plaine Commune** (93 : Saint-Denis, Aubervilliers, Épinay-sur-Seine, La Courneuve, L'Île-Saint-Denis, Pierrefitte-sur-Seine, Saint-Ouen-sur-Seine, Stains, Villetaneuse) | 2026 | 10 | 640 | [DRIHL Île-de-France](http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/) (arrêté IDF-2026-04-28-00033 du 28/04/2026, effet 01/06/2026, prorogé le 23/11/2026 jusqu'au 31/05/2027) |
 | **Lille** (avec ses communes associées Hellemmes et Lomme : un seul code INSEE, 59350) | 2026 | 110 | 3 520 | Arrêté préfectoral, via l'application cartographique du [simulateur public](https://encadrement-loyers.lille.fr/) ⚠️ |
-| **Bordeaux** | 2026 | 4 | 256 | Arrêté préfectoral, via l'application du [simulateur public](https://simulateur-loyer.bordeaux-metropole.fr/) ⚠️ |
-| **Pays Basque** (24 communes : Bayonne, Biarritz, Anglet, Saint-Jean-de-Luz, Hendaye…) | 2026 | 79 | 5 056 | Arrêté préfectoral, via l'application du [simulateur public](https://geobasque.communaute-paysbasque.fr/) ⚠️ |
+| **Bordeaux** | 2026 | 4 | 256 | Arrêté préfectoral du 06/07/2026, prorogé le 24/11/2026 (valable jusqu'au 14/07/2027), via l'application du [simulateur public](https://simulateur-loyer.bordeaux-metropole.fr/) ⚠️ |
+| **Pays Basque** (24 communes : Bayonne, Biarritz, Anglet, Saint-Jean-de-Luz, Hendaye…) | 2026-2027 (`year` = 2027) | 79 | 5 056 | Valeurs : [arrêté préfectoral n° 64-2026-11-24-00008](https://www.communaute-paysbasque.fr/logement-et-urbanisme/lencadrement-des-loyers) (effet 25/11/2026), relu dans le PDF ; zonage via l'application du [simulateur public](https://geobasque.communaute-paysbasque.fr/) ⚠️ |
 | **Grenoble-Alpes Métropole** — *20 communes sur 21* | 2026 | 67 | 2 144 | Arrêté préfectoral du 06/01/2026 ; contours communaux et IRIS [IGN](https://geo.api.gouv.fr/) ⚠️ zonage inféré pour 7 communes |
 | **Total** (tous millésimes) | | **686** | **39 736** | |
 
@@ -106,7 +106,7 @@ Présentation, démo sur une adresse, couverture et fraîcheur des barèmes :
 |---|---|
 | `commune`, `insee_code`, `secteur_id`, `label` | Comme dans `baremes` ; clé de jointure = (`insee_code`, `secteur_id`) |
 | `effective_from` | Date d'effet du barème le plus récent de la zone (horodatage ISO, minuit UTC) |
-| `effective_to` | **Dernier jour d'application** (inclus, `AAAA-MM-JJ`) de l'arrêté de ce barème, quand il a été vérifié dans un recueil des actes administratifs ; `null` si la fin n'a pas été vérifiée (Pays Basque à ce jour). Une date passée signifie que l'arrêté a **expiré** (Bordeaux : `2026-11-24`) : le barème reste le dernier publié, mais n'a plus de base juridique |
+| `effective_to` | **Dernier jour d'application** (inclus, `AAAA-MM-JJ`) de l'arrêté de ce barème, quand il a été vérifié dans un recueil des actes administratifs ; `null` si la fin n'est pas connue (Pays Basque : l'arrêté n'en fixe pas). Une date passée signifie que l'arrêté a **expiré** : le barème reste le dernier publié, mais n'a plus de base juridique |
 | `arrete_ref` | Référence de l'arrêté |
 | `source` | Provenance de la géométrie |
 
@@ -123,9 +123,9 @@ Compilé à partir des sources officielles listées ci-dessus, normalisé dans u
 commun. Chaque ligne porte sa `source` et son `year`. Chaque nouvel arrêté est
 repris à la main, y compris pour Paris et Lyon : le 2026-11-20, le portail de Paris
 avait cinq mois de retard sur l'arrêté. Le millésime `year` indique la fraîcheur, et
-les anciens millésimes restent dans le fichier.
+les anciens millésimes de Paris et de Lyon restent dans le fichier.
 
-**État des arrêtés au 2026-12-02** (vérifié dans les recueils des actes administratifs) :
+**État des arrêtés au 2026-12-21** (vérifié dans les arrêtés publiés) :
 
 | Territoire | Fin de validité de l'arrêté repris |
 |---|---|
@@ -134,9 +134,9 @@ les anciens millésimes restent dans le fichier.
 | Lille | 31/03/2027 (prorogé le 23/11/2026) |
 | Montpellier | 30/06/2027 (prorogé le 23/11/2026) |
 | Est Ensemble, Plaine Commune | 31/05/2027 (prorogés le 23/11/2026) |
-| Grenoble-Alpes Métropole | 31/12/2026 |
-| Bordeaux | ⚠️ **expiré le 24/11/2026**, aucune prorogation trouvée : le barème est celui du dernier arrêté publié |
-| Pays Basque | nouvel arrêté 2026-2027 attendu |
+| Grenoble-Alpes Métropole | 31/12/2026 (nouveaux loyers au 01/01/2027, arrêté n° 38-2026-11-24-00026) |
+| Bordeaux | 14/07/2027 (prorogé le 24/11/2026) |
+| Pays Basque | non fixée par l'arrêté du 24/11/2026 (effet 25/11/2026) |
 
 Ces fins de validité sont aussi dans `zones.geojson` (`effective_to`), lisibles par machine. Seul l'arrêté en vigueur fait foi. L'API (`/api/public/encadrement/couverture`) donne ces
 dates et un statut par territoire, mis à jour à chaque nouvel arrêté.
